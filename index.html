@@ -42,6 +42,8 @@ button,select,input,textarea{font-family:inherit}
 .team-panel h2 .badge{font-size:10px;padding:2px 8px;border-radius:999px;font-weight:700}
 .team-panel.blue h2 .badge{background:rgba(59,130,246,.2);color:#93c5fd}
 .team-panel.red h2 .badge{background:rgba(239,68,68,.2);color:#fca5a5}
+.team-name-badge{cursor:pointer;border-bottom:1px dashed rgba(255,255,255,.3);transition:color .15s}
+.team-name-badge:hover{color:#fff}
 .draft-section{margin-bottom:12px}
 .draft-section h3{margin:0 0 6px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
 .draft-slots{display:flex;gap:6px;flex-wrap:wrap}
@@ -56,6 +58,10 @@ button,select,input,textarea{font-family:inherit}
 .hero-pool-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px}
 .hero-pool-header h3{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .hero-pool-header input{background:rgba(0,0,0,.4);border:0;border-radius:6px;padding:6px 10px;color:#fff;font-size:12px;outline:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);width:180px}
+.role-filter{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.role-btn{background:rgba(255,255,255,.06);border:0;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;color:#cbd5e1;cursor:pointer;transition:background .15s,color .15s}
+.role-btn:hover{background:rgba(99,102,241,.2)}
+.role-btn.active{background:#6366f1;color:#fff}
 .hero-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;max-height:200px;overflow-y:auto;padding-right:2px}
 .hero-grid .no-data-msg{grid-column:1/-1;text-align:center;padding:24px 16px;color:#94a3b8;font-size:13px;line-height:1.7}
 .hero-grid .no-data-msg code{color:#a5b4fc;background:rgba(165,180,252,.12);padding:1px 6px;border-radius:4px}
@@ -120,8 +126,6 @@ button,select,input,textarea{font-family:inherit}
 .file-list{margin:8px 0 0;padding-left:18px;font-size:11px;color:#cbd5e1;max-height:120px;overflow-y:auto}
 .helper-output{width:100%;height:200px;background:#0b1120;color:#a5b4fc;border:0;border-radius:8px;padding:10px;font-family:ui-monospace,Menlo,monospace;font-size:11px;resize:vertical;outline:none;box-shadow:inset 0 0 0 1px var(--ring)}
 .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
-
-/* Similar Matches */
 .similar-panel{background:var(--panel);border-radius:12px;padding:14px;box-shadow:inset 0 0 0 1px var(--ring);margin-top:16px}
 .similar-panel-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .similar-panel-header h3{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -131,40 +135,24 @@ button,select,input,textarea{font-family:inherit}
 .similar-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px}
 @media(max-width:520px){.similar-results{grid-template-columns:1fr}}
 .similar-empty{grid-column:1/-1;text-align:center;padding:20px;color:#64748b;font-size:12px;line-height:1.6}
-
-.similar-match{
-  display:block;padding:12px 14px;background:rgba(0,0,0,.3);border-radius:8px;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
-  text-decoration:none;color:inherit;font-size:12px;
-  transition:box-shadow .15s,background .15s;
-}
+.similar-match{display:block;padding:12px 14px;background:rgba(0,0,0,.3);border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);text-decoration:none;color:inherit;font-size:12px;transition:box-shadow .15s,background .15s}
 .similar-match:hover{background:rgba(99,102,241,.08);box-shadow:inset 0 0 0 1px rgba(99,102,241,.35)}
-
 .similar-match-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;gap:8px}
 .similar-match-title{color:#e2e8f0;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .similar-match-score{color:#fbbf24;font-weight:800;font-size:12px;white-space:nowrap}
-
 .similar-match-meta{font-size:10.5px;color:#94a3b8;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
 .similar-match-team{display:flex;align-items:center;gap:6px;margin-bottom:4px}
 .similar-match-team-name{width:110px;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
 .similar-match-team-name.blue{color:#93c5fd;font-weight:600}
 .similar-match-team-name.red{color:#fca5a5;font-weight:600}
-
 .similar-match-picks{display:flex;gap:3px;flex:1}
-.similar-match-pick{
-  width:26px;height:26px;border-radius:4px;background:#1e293b;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-  font-size:9px;color:#94a3b8;flex-shrink:0;font-weight:700;
-}
+.similar-match-pick{width:26px;height:26px;border-radius:4px;background:#1e293b;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:9px;color:#94a3b8;flex-shrink:0;font-weight:700}
 .similar-match-pick img{width:100%;height:100%;object-fit:cover;display:block}
 .similar-match-pick.matched{box-shadow:0 0 0 2px #22c55e}
 .similar-match-pick.unmatched{opacity:.35}
-
 .similar-match-result{font-size:10px;font-weight:800;padding:2px 6px;border-radius:3px;white-space:nowrap;flex-shrink:0}
 .similar-match-result.win{background:rgba(34,197,94,.2);color:#22c55e}
 .similar-match-result.loss{background:rgba(239,68,68,.2);color:#ef4444}
-
 .similar-match-footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;flex-wrap:wrap}
 .similar-match-simscore{font-size:10px;color:#94a3b8;font-weight:600}
 .similar-match-simscore b{color:#a5b4fc}
@@ -173,7 +161,6 @@ button,select,input,textarea{font-family:inherit}
 .similar-match-link:hover{text-decoration:underline;color:#a5b4fc}
 .similar-match-link.vod{color:#34d399}
 .similar-match-link.vod:hover{color:#6ee7b7}
-
 .draft-history-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:14px}
 .history-game{background:rgba(0,0,0,.25);border-radius:10px;padding:12px;box-shadow:inset 0 0 0 1px var(--ring)}
 .history-game h3{margin:0 0 10px;font-size:13px;color:#fbbf24}
@@ -189,6 +176,7 @@ button,select,input,textarea{font-family:inherit}
 .history-hero img{width:20px;height:20px;object-fit:cover;border-radius:4px}
 .history-empty{color:#64748b;font-size:10px;font-style:italic}
 .history-current{font-size:10px;color:#94a3b8;margin-left:6px}
+.swap-btn{margin-left:6px;font-size:11px;padding:4px 10px}
 </style>
 </head>
 <body>
@@ -232,6 +220,7 @@ button,select,input,textarea{font-family:inherit}
     <span class="phase-value" id="phaseValue">—</span>
     <span class="phase-detail" id="phaseDetail"></span>
     <span id="turnBadge" class="turn-badge blue">Blue Turn</span>
+    <button id="swapSidesBtn" class="btn btn-ghost swap-btn" type="button" title="Swap blue and red sides for this game (only when empty or complete)">⇄ Swap Sides</button>
     <div class="draft-timer" aria-live="off">
       <span class="draft-timer-label">Turn time</span>
       <span id="draftTimerValue" class="draft-timer-value">0</span>
@@ -244,7 +233,7 @@ button,select,input,textarea{font-family:inherit}
     <div>
       <div class="draft-layout" style="grid-template-columns:1fr 1fr;gap:12px;">
         <div class="team-panel blue">
-          <h2>🔵 Blue Team <span class="badge">Your Team</span></h2>
+          <h2>🔵 Blue Team <span class="badge team-name-badge" id="blueTeamNameBadge" data-side="blue" title="Click to edit team name">Team 1</span></h2>
           <div class="draft-section">
             <h3>Bans</h3>
             <div class="draft-slots" id="blueBans"></div>
@@ -255,7 +244,7 @@ button,select,input,textarea{font-family:inherit}
           </div>
         </div>
         <div class="team-panel red">
-          <h2>🔴 Red Team <span class="badge">Enemy</span></h2>
+          <h2>🔴 Red Team <span class="badge team-name-badge" id="redTeamNameBadge" data-side="red" title="Click to edit team name">Team 2</span></h2>
           <div class="draft-section">
             <h3>Bans</h3>
             <div class="draft-slots" id="redBans"></div>
@@ -272,6 +261,7 @@ button,select,input,textarea{font-family:inherit}
           <h3>Available Heroes</h3>
           <input id="heroSearch" placeholder="Search hero…" />
         </div>
+        <div class="role-filter" id="roleFilter"></div>
         <div class="hero-grid" id="heroGrid"></div>
       </div>
 
@@ -384,7 +374,8 @@ button,select,input,textarea{font-family:inherit}
 
 <div id="toast" class="toast"></div>
 
-<script src="data.js" onerror="console.warn('[Draft] data.js not found.');"></script>
+<!-- Cache-busting query string forces the browser to re-fetch data.js -->
+<script src="data.js?v=3" onerror="console.warn('[Draft] data.js not found.');"></script>
 <script>
 /* ============================================================
    Boot data
@@ -419,6 +410,65 @@ const PHASES = [
   { team:'blue', action:'pick', label:'Phase 2 Pick' },
   { team:'red',  action:'pick', label:'Phase 2 Pick' },
 ];
+const ROLES = ['Tank','Fighter','Assassin','Mage','Marksman','Support'];
+
+/* ============================================================
+   Built-in hero role fallback map
+   Used when data.js has no `roles` field (e.g. cached old copy).
+   ============================================================ */
+const HERO_ROLE_MAP = {
+  agudo:['Fighter'], alessio:['Mage'], allain:['Fighter'], angela:['Mage'],
+  annette:['Support','Mage'], arke:['Fighter'], arli:['Marksman'], arthur:['Fighter','Tank'],
+  ata:['Support'], athena:['Tank'], augran:['Fighter'], 'bai-qi':['Tank'],
+  biron:['Fighter'], butterfly:['Assassin'], 'cai-yan':['Support'], chano:['Fighter'],
+  charlotte:['Fighter','Assassin'], chicha:['Mage'], cirrus:['Mage'], 'consort-yu':['Mage'],
+  daji:['Mage'], 'da-qiao':['Support'], devara:['Fighter'], dharma:['Fighter'],
+  'dian-wei':['Fighter','Assassin'], diaochan:['Mage'], 'di-renjie':['Marksman'], dolia:['Support'],
+  donghuang:['Tank','Support'], 'dr-bian':['Mage'], dun:['Tank'], dunshan:['Tank'],
+  dyadia:['Support'], erin:['Marksman'], fang:['Assassin'], fatih:['Mage'],
+  feyd:['Assassin'], florentino:['Fighter'], 'flowborn-assassin':['Assassin'],
+  'flowborn-mage':['Mage'], 'flowborn-marksman':['Marksman'], 'flowborn-roamer':['Support'],
+  'flowborn-tank':['Tank'], fuzi:['Support'], 'gan-mo':['Marksman'], gao:['Fighter'],
+  garo:['Marksman'], garuda:['Fighter'], 'guan-yu':['Fighter','Tank'], guiguzi:['Support'],
+  'han-xin':['Assassin'], haya:['Marksman'], heino:['Mage'], 'hou-yi':['Marksman'],
+  'huang-zhong':['Marksman'], jing:['Assassin'], kaizer:['Fighter'], kongming:['Mage'],
+  kui:['Tank'], 'lady-sun':['Marksman'], 'lady-zhen':['Mage'], lam:['Assassin'],
+  lapulapu:['Fighter'], liang:['Mage'], 'lian-po':['Tank'], 'liu-bang':['Tank','Support'],
+  'liu-bei':['Fighter'], 'liu-shan':['Support'], 'li-bai':['Assassin'], 'li-xin':['Fighter','Assassin'],
+  lorion:['Mage'], loong:['Fighter','Tank'], luara:['Support'], 'luban-no-7':['Marksman'],
+  luna:['Assassin'], 'lu-bu':['Fighter','Tank'], 'mai-shiranui':['Assassin'],
+  'marco-polo':['Marksman'], mayene:['Support'], 'meng-ya':['Marksman'], menki:['Fighter'],
+  milady:['Mage'], ming:['Support'], 'mi-yue':['Mage'], mozi:['Mage','Support'],
+  mulan:['Fighter','Assassin'], musashi:['Assassin','Fighter'], nakoruru:['Assassin','Fighter'],
+  nezha:['Fighter','Tank'], nuwa:['Mage'], pei:['Assassin'], 'prince-of-lanling':['Assassin'],
+  sakeer:['Support'], shangguan:['Mage','Assassin'], shi:['Mage'], shouyue:['Marksman'],
+  'sima-yi':['Mage','Assassin'], 'sun-bin':['Support'], 'sun-ce':['Fighter','Tank'],
+  'ukyo-tachibana':['Assassin','Fighter'], umbrosa:['Assassin'], 'wang-wei':['Fighter'],
+  'wang-zhaojun':['Mage'], wukong:['Assassin','Fighter'], wuyan:['Tank'],
+  'xiang-yu':['Tank'], 'xiao-qiao':['Mage'], xuance:['Assassin','Marksman'],
+  yango:['Fighter'], 'yang-jian':['Fighter'], yao:['Support'], yaria:['Support'],
+  ying:['Assassin'], yixing:['Mage'], yuhuan:['Mage','Support'], 'zhang-fei':['Tank','Support'],
+  'zhou-yu':['Mage'], zhuangzi:['Support','Mage'], zilong:['Fighter','Assassin'], ziya:['Mage']
+};
+
+function getHeroRoles(h) {
+  if (!h) return [];
+  if (Array.isArray(h.roles) && h.roles.length > 0) return h.roles;
+  if (typeof h.role === 'string' && h.role.trim()) return [h.role.trim()];
+  const fallback = HERO_ROLE_MAP[h.id];
+  if (Array.isArray(fallback)) return fallback;
+  return [];
+}
+
+/* Startup diagnostic */
+(function(){
+  if (!HAS_HEROES) return;
+  const withRoles = DATA.heroes.filter(h => Array.isArray(h.roles) && h.roles.length).length;
+  console.log(`[Draft] ${DATA.heroes.length} heroes loaded · ${withRoles} have roles in data.js · using fallback map for the rest`);
+  if (withRoles === 0) {
+    console.warn('[Draft] data.js has no `roles` field. Using built-in HERO_ROLE_MAP fallback. Update data.js or hard-refresh to enable roles from file.');
+  }
+})();
 
 /* ============================================================
    Utils
@@ -573,23 +623,27 @@ function findPair(map, ka, kb) {
    Draft state
    ============================================================ */
 const state = {
-  series: { format: 'bo5', draftMode: 'global', currentGame: 1, games: [] },
+  series: { format: 'bo5', draftMode: 'global', currentGame: 1, games: [], teamNames: { team1: 'Team 1', team2: 'Team 2' } },
   heroSearch: '',
+  roleFilter: 'All',
 };
 
 let turnTimer = { key: null, startedAt: Date.now(), ignored: false };
 let turnTimerInterval = null;
 
 function createEmptyGame() {
-  return { id: uid(), blueBans: [], redBans: [], bluePicks: [], redPicks: [], stepIndex: 0, timings: [] };
+  return { id: uid(), blueTeamId: 'team1', redTeamId: 'team2', blueBans: [], redBans: [], bluePicks: [], redPicks: [], stepIndex: 0, timings: [] };
 }
+
 function ensureGames() {
   if (!state.series.games.length) state.series.games.push(createEmptyGame());
 }
+
 function currentGame() {
   ensureGames();
   return state.series.games[state.series.currentGame - 1];
 }
+
 function currentStep() {
   const g = currentGame();
   if (g.stepIndex >= PHASES.length) return null;
@@ -597,30 +651,42 @@ function currentStep() {
 }
 
 /* ============================================================
-   Global ban helpers
+   Global ban helpers (team-based)
    ============================================================ */
-function getGlobalBannedHeroes(team) {
+function getTeamIdForSide(side) {
+  const g = currentGame();
+  return side === 'blue' ? g.blueTeamId : g.redTeamId;
+}
+
+function getGlobalBannedHeroes(teamId) {
   const banned = new Set();
   const currentIdx = state.series.currentGame - 1;
   for (let i = 0; i < currentIdx; i++) {
     const g = state.series.games[i];
-    const picks = team === 'blue' ? g.bluePicks : g.redPicks;
+    let picks = [];
+    if (g.blueTeamId === teamId) picks = g.bluePicks;
+    else if (g.redTeamId === teamId) picks = g.redPicks;
     picks.forEach(id => banned.add(id));
   }
   return banned;
 }
-function isHeroGloballyBanned(heroId, team) {
-  return getGlobalBannedHeroes(team).has(heroId);
+
+function isHeroGloballyBanned(heroId, teamId) {
+  return getGlobalBannedHeroes(teamId).has(heroId);
 }
+
 function isHeroUsedInCurrentGame(heroId) {
   const g = currentGame();
   return g.blueBans.includes(heroId) || g.redBans.includes(heroId) ||
          g.bluePicks.includes(heroId) || g.redPicks.includes(heroId);
 }
-function isHeroAvailable(heroId, team, action) {
+
+function isHeroAvailable(heroId, side, action) {
+  const g = currentGame();
+  const teamId = side === 'blue' ? g.blueTeamId : g.redTeamId;
   const globalRestrictionApplies =
     state.series.draftMode === 'global' && action === 'pick';
-  return !(globalRestrictionApplies && isHeroGloballyBanned(heroId, team)) &&
+  return !(globalRestrictionApplies && isHeroGloballyBanned(heroId, teamId)) &&
          !isHeroUsedInCurrentGame(heroId);
 }
 
@@ -664,10 +730,47 @@ function addNextGame() {
   if (g.stepIndex < PHASES.length && !confirm('The current game is not finished. Add next game anyway?')) return;
   const maxGames = state.series.format === 'bo3' ? 3 : state.series.format === 'bo5' ? 5 : 7;
   if (state.series.games.length >= maxGames) { toast('Series is already at maximum games.'); return; }
-  state.series.games.push(createEmptyGame());
+  const prevGame = state.series.games[state.series.games.length - 1];
+  const newGame = createEmptyGame();
+  if (prevGame) {
+    newGame.blueTeamId = prevGame.redTeamId;
+    newGame.redTeamId = prevGame.blueTeamId;
+  }
+  state.series.games.push(newGame);
   state.series.currentGame = state.series.games.length;
   renderAll();
   scheduleSave();
+}
+
+function swapSides() {
+  const g = currentGame();
+  const empty = g.stepIndex === 0 && g.blueBans.length === 0 && g.redBans.length === 0 && g.bluePicks.length === 0 && g.redPicks.length === 0;
+  const complete = g.stepIndex >= PHASES.length;
+  if (!empty && !complete) {
+    toast('Cannot swap sides mid-draft. Finish the draft or reset the game first.');
+    return;
+  }
+  [g.blueTeamId, g.redTeamId] = [g.redTeamId, g.blueTeamId];
+  if (!empty) {
+    [g.blueBans, g.redBans] = [g.redBans, g.blueBans];
+    [g.bluePicks, g.redPicks] = [g.redPicks, g.bluePicks];
+    (g.timings || []).forEach(t => { t.team = t.team === 'blue' ? 'red' : 'blue'; });
+  }
+  renderAll();
+  scheduleSave();
+  toast('Sides swapped for this game.');
+}
+
+function editTeamName(side) {
+  const g = currentGame();
+  const teamId = side === 'blue' ? g.blueTeamId : g.redTeamId;
+  const currentName = state.series.teamNames[teamId] || (teamId === 'team1' ? 'Team 1' : 'Team 2');
+  const newName = prompt('Enter team name:', currentName);
+  if (newName && newName.trim()) {
+    state.series.teamNames[teamId] = newName.trim();
+    renderAll();
+    scheduleSave();
+  }
 }
 
 /* ============================================================
@@ -677,13 +780,24 @@ function scheduleSave() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.series)); }
   catch (e) { console.warn('[Draft] could not persist', e); }
 }
+
+function migrateSeries(series) {
+  if (!series.teamNames) series.teamNames = { team1: 'Team 1', team2: 'Team 2' };
+  if (!series.games) series.games = [];
+  series.games.forEach((g, idx) => {
+    if (!g.blueTeamId) g.blueTeamId = idx % 2 === 0 ? 'team1' : 'team2';
+    if (!g.redTeamId) g.redTeamId = idx % 2 === 0 ? 'team2' : 'team1';
+  });
+  return series;
+}
+
 function loadStored() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
     const data = JSON.parse(raw);
     if (data && Array.isArray(data.games)) {
-      state.series = data;
+      state.series = migrateSeries(data);
       if (!state.series.draftMode) state.series.draftMode = 'global';
     }
   } catch (e) { /* ignore */ }
@@ -708,6 +822,7 @@ const els = {
   redPicks: document.getElementById('redPicks'),
   heroGrid: document.getElementById('heroGrid'),
   heroSearch: document.getElementById('heroSearch'),
+  roleFilter: document.getElementById('roleFilter'),
   winPrediction: document.getElementById('winPrediction'),
   matchupStatus: document.getElementById('matchupStatus'),
   matchupLoadBtn: document.getElementById('matchupLoadBtn'),
@@ -724,6 +839,9 @@ const els = {
   loadMatchesBtn: document.getElementById('loadMatchesBtn'),
   findSimilarBtn: document.getElementById('findSimilarBtn'),
   matchesFiles: document.getElementById('matchesFiles'),
+  blueTeamNameBadge: document.getElementById('blueTeamNameBadge'),
+  redTeamNameBadge: document.getElementById('redTeamNameBadge'),
+  swapSidesBtn: document.getElementById('swapSidesBtn'),
 };
 
 function toast(msg) {
@@ -739,13 +857,41 @@ function toast(msg) {
    ============================================================ */
 function renderAll() {
   renderSeriesBar();
+  updateTeamHeadings();
   renderPhaseIndicator();
   renderDraftSlots();
+  renderRoleFilter();
   renderHeroGrid();
   renderDraftTimingStats();
   updateWinPrediction();
   updateMatchupStatus();
   updateSimilarButton();
+}
+
+function updateTeamHeadings() {
+  const g = currentGame();
+  const blueName = state.series.teamNames[g.blueTeamId] || 'Team 1';
+  const redName = state.series.teamNames[g.redTeamId] || 'Team 2';
+  if (els.blueTeamNameBadge) els.blueTeamNameBadge.textContent = blueName;
+  if (els.redTeamNameBadge) els.redTeamNameBadge.textContent = redName;
+}
+
+function renderRoleFilter() {
+  if (!els.roleFilter) return;
+  const roles = ['All', ...ROLES];
+  els.roleFilter.innerHTML = '';
+  roles.forEach(role => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'role-btn' + (state.roleFilter === role ? ' active' : '');
+    btn.textContent = role;
+    btn.addEventListener('click', () => {
+      state.roleFilter = role;
+      renderRoleFilter();
+      renderHeroGrid();
+    });
+    els.roleFilter.appendChild(btn);
+  });
 }
 
 function renderSeriesBar() {
@@ -853,22 +999,28 @@ function renderHeroGrid() {
     return;
   }
   const step = currentStep();
-  const activeTeam = step ? step.team : null;
+  const g = currentGame();
+  const activeSide = step ? step.team : null;
+  const activeTeamId = activeSide ? (activeSide === 'blue' ? g.blueTeamId : g.redTeamId) : null;
   const q = state.heroSearch.trim().toLowerCase();
-  const globalBanned = activeTeam && step.action === 'pick' && state.series.draftMode === 'global'
-    ? getGlobalBannedHeroes(activeTeam) : new Set();
+  const globalBanned = activeTeamId && step.action === 'pick' && state.series.draftMode === 'global'
+    ? getGlobalBannedHeroes(activeTeamId) : new Set();
   const filtered = DATA.heroes.filter(h => {
     if (q && !(h.name || '').toLowerCase().includes(q)) return false;
+    if (state.roleFilter !== 'All' && !getHeroRoles(h).includes(state.roleFilter)) return false;
     return true;
   });
   els.heroGrid.innerHTML = '';
+  let shown = 0;
   for (const h of filtered) {
+    shown++;
     const card = document.createElement('div');
     const isGloballyBanned = globalBanned.has(h.id);
     const isUsed = isHeroUsedInCurrentGame(h.id);
     const isAvailable = step && !isGloballyBanned && !isUsed;
     card.className = 'hero-card' + (isGloballyBanned ? ' globally-banned' : '') + (isUsed ? ' disabled' : '');
-    card.title = h.name + (isGloballyBanned ? ' (Global Ban – already picked by this team)' : isUsed ? ' (Already used in this game)' : '');
+    const rolesHint = getHeroRoles(h).join(', ') || 'role unknown';
+    card.title = `${h.name} — ${rolesHint}` + (isGloballyBanned ? ' (Global Ban – already picked by this team)' : isUsed ? ' (Already used in this game)' : '');
     if (isAvailable) card.addEventListener('click', () => selectHero(h.id));
     const av = document.createElement('div');
     av.className = 'hero-avatar';
@@ -892,6 +1044,12 @@ function renderHeroGrid() {
       card.appendChild(tag);
     }
     els.heroGrid.appendChild(card);
+  }
+  if (shown === 0) {
+    els.heroGrid.innerHTML = `<div class="no-data-msg">
+      No heroes match <b>${escapeHtml(state.roleFilter)}</b>${q ? ` with search "${escapeHtml(state.heroSearch)}"` : ''}.<br>
+      <span style="font-size:11px;color:#64748b">Click <b>All</b> to reset the role filter, or clear the search box.</span>
+    </div>`;
   }
 }
 
@@ -975,7 +1133,9 @@ function renderDraftHistory() {
       const panel = document.createElement('div');
       panel.className = `history-team ${team}`;
       const title = document.createElement('h4');
-      title.textContent = team === 'blue' ? '🔵 Blue Team' : '🔴 Red Team';
+      const teamId = game[`${team}TeamId`] || (team === 'blue' ? 'team1' : 'team2');
+      const teamName = state.series.teamNames?.[teamId] || (team === 'blue' ? 'Team 1' : 'Team 2');
+      title.textContent = `${team === 'blue' ? '🔵' : '🔴'} ${teamName}`;
       panel.appendChild(title);
 
       for (const [label, ids] of [
@@ -1261,7 +1421,6 @@ function parsePicksList(cell) {
           continue;
         }
         if (ch === quote) {
-          // Look ahead: if followed by comma, closing bracket, or end, this closes the element
           const rest = s.slice(i + 1).trimStart();
           if (!rest || rest.startsWith(',') || rest.startsWith(']')) {
             i++;
@@ -1567,7 +1726,7 @@ function updateHelperList(listEl, files) {
 function buildDataJs() {
   const heroes = helperState.heroFiles.map(f => {
     const name = prettify(f.name);
-    return { id: slug(name), name, img: 'HEROES/' + f.name };
+    return { id: slug(name), name, img: 'HEROES/' + f.name, roles: [] };
   });
   const maps = helperState.mapFiles.length
     ? helperState.mapFiles.map(f => {
@@ -1579,7 +1738,7 @@ function buildDataJs() {
     '// Auto-generated by Draft Simulator — feel free to edit.',
     '// Shared with the tactical board (HEROES + MAPS).',
     'window.HEROES = [',
-    ...heroes.map(h => `  { id: ${JSON.stringify(h.id)}, name: ${JSON.stringify(h.name)}, img: ${JSON.stringify(h.img)} },`),
+    ...heroes.map(h => `  { id: ${JSON.stringify(h.id)}, name: ${JSON.stringify(h.name)}, img: ${JSON.stringify(h.img)}, roles: ${JSON.stringify(h.roles)} },`),
     '];',
     '',
     'window.MAPS = [',
@@ -1663,6 +1822,10 @@ els.heroSearch.addEventListener('input', () => {
   renderHeroGrid();
 });
 
+els.swapSidesBtn.addEventListener('click', swapSides);
+els.blueTeamNameBadge.addEventListener('click', () => editTeamName('blue'));
+els.redTeamNameBadge.addEventListener('click', () => editTeamName('red'));
+
 document.getElementById('saveBtn').addEventListener('click', () => {
   const data = { app: 'hok-draft-simulator', version: 1, savedAt: new Date().toISOString(), series: state.series };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -1685,7 +1848,7 @@ document.getElementById('loadInput').addEventListener('change', e => {
     try {
       const data = JSON.parse(String(reader.result));
       if (data && data.series && Array.isArray(data.series.games)) {
-        state.series = data.series;
+        state.series = migrateSeries(data.series);
         if (!state.series.draftMode) state.series.draftMode = 'global';
         renderAll();
         scheduleSave();
@@ -1701,6 +1864,8 @@ document.getElementById('loadInput').addEventListener('change', e => {
    ============================================================ */
 function init() {
   loadStored();
+  if (!state.series.teamNames) state.series.teamNames = { team1: 'Team 1', team2: 'Team 2' };
+  ensureGames();
   renderAll();
   turnTimerInterval = setInterval(() => {
     if (currentStep()) renderTurnTimer();
