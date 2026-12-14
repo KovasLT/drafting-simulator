@@ -85,7 +85,7 @@ window.HEROES = [
 { id: "menki", name: "Menki", img: "HEROES/Menki_Icon.webp", roles: ["Fighter"] },
 { id: "milady", name: "Milady", img: "HEROES/Milady_Icon.webp", roles: ["Mage"] },
 { id: "ming", name: "Ming", img: "HEROES/Ming_Icon.webp", roles: ["Support"] },
-{ id: "mi-yue", name: "Mi Yue", img: "HEROES/Mi_Yue_Icon.webp", roles: ["Mage"], "Fighter" },
+{ id: "mi-yue", name: "Mi Yue", img: "HEROES/Mi_Yue_Icon.webp", roles: ["Mage", "Fighter"] },
 { id: "mozi", name: "Mozi", img: "HEROES/Mozi_Icon.webp", roles: ["Mage", "Support"] },
 { id: "mulan", name: "Mulan", img: "HEROES/Mulan_Icon.webp", roles: ["Fighter", "Assassin"] },
 { id: "musashi", name: "Musashi", img: "HEROES/Musashi_Icon.webp", roles: ["Assassin", "Fighter"] },
